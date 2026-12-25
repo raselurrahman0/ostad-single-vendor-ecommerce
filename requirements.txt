@@ -1,0 +1,5 @@
+Django>=5.2,<6
+django-allauth[socialaccount]>=65.5
+Pillow
+requests
+python-dotenv

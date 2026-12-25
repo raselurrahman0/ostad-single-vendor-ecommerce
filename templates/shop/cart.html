@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h3>Your cart</h3>
+{% if items %}<div class="table-responsive"><table class="table align-middle"><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+{% for i in items %}<tr><td>{{ i.product.name }}</td><td>৳{{ i.product.price }}</td>
+<td><form method="post" action="{% url 'cart_update' i.product.pk %}" class="d-flex gap-1">{% csrf_token %}<input type="number" name="qty" min="1" max="99" value="{{ i.qty }}"><button class="btn btn-sm btn-outline-secondary">Update</button></form></td>
+<td>৳{{ i.subtotal }}</td><td><form method="post" action="{% url 'cart_update' i.product.pk %}">{% csrf_token %}<input type="hidden" name="qty" value="0"><button class="btn btn-sm btn-outline-danger">Remove</button></form></td></tr>{% endfor %}</table></div>
+<h5>Total: ৳{{ total }}</h5><a class="btn btn-primary" href="{% url 'checkout' %}">Checkout</a>
+{% else %}<p>Your cart is empty. <a href="{% url 'products' %}">Browse products</a></p>{% endif %}{% endblock %}

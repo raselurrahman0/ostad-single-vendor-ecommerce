@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<div class="row g-4">
+<div class="col-md-5">{% if p.image %}<img src="{{ p.image.url }}" class="img-fluid rounded" alt="{{ p.name }}">{% endif %}</div>
+<div class="col-md-7"><h2>{{ p.name }}</h2><h4>৳{{ p.price }}</h4><p>{{ p.description|linebreaksbr }}</p>
+<form method="post" action="{% url 'cart_update' p.pk %}">{% csrf_token %}<button class="btn btn-warning">Add to cart</button></form></div></div>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h3>Order #{{ order.pk }}</h3>
+<p>Status: <span class="badge bg-secondary">{{ order.status }}</span> Payment: <span class="badge bg-secondary">{{ order.payment_status }}</span></p>
+<p>{{ order.full_name }}, {{ order.phone }}<br>{{ order.address }}, {{ order.city }}</p>
+<ul class="list-group mb-3">{% for i in order.items.all %}<li class="list-group-item">{{ i.name }} × {{ i.quantity }} = ৳{{ i.subtotal }}</li>{% endfor %}<li class="list-group-item fw-bold">Total: ৳{{ order.total }}</li></ul>
+{% for t in order.transactions.all %}<p class="small mb-1">Transaction {{ t.tran_id }}: {{ t.status }} {{ t.card_type }}</p>{% endfor %}
+{% if order.status == "Pending" %}<form method="post" action="{% url 'pay' order.pk %}">{% csrf_token %}<button class="btn btn-primary">Pay with SSLCommerz</button></form>{% endif %}{% endblock %}
